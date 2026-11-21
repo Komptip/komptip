@@ -1,59 +1,77 @@
 <script setup>
-import Chart from 'primevue/chart';
-import InputText from 'primevue/inputtext';
-import 'primevue/resources/themes/lara-dark-indigo/theme.css'
-
+import 'primeicons/primeicons.css';
+import 'primevue/resources/themes/lara-dark-indigo/theme.css';
 </script>
 
 <template>
-  <section id="stack">
-    <p class="primary">My stack</p>
-    <InputText placeholder="Search..." class="w-full mb-3" v-model="search" />
-    <div class="categories">
-      <div v-for="category, key in categories" class="category" :class="activeCategories.includes(key) ? 'active' : ''" :style="'background-color:' + category.color" @click="activeCategories.includes(key) ? activeCategories.splice(activeCategories.indexOf(key), 1) : activeCategories.push(key)">
-        <i :class="category.icon"></i> {{ category.text }} <span>{{ tags.filter(tag => tag.categories.includes(key) && tag.text.toLowerCase().includes(search.toLowerCase())).length }}</span>
+  <section id="stack" aria-labelledby="stack-heading">
+    <h2 id="stack-heading" class="primary">My stack</h2>
+    <div class="stack-toolbar">
+      <label class="stack-search">
+        <i class="pi pi-search" aria-hidden="true"></i>
+        <input v-model="search" type="search" placeholder="Search stack…" aria-label="Search stack" />
+      </label>
+      <div class="categories" role="group" aria-label="Filter stack by category">
+        <button
+          type="button"
+          class="category"
+          :class="{ active: activeCategories.length === 0 }"
+          :aria-pressed="activeCategories.length === 0"
+          aria-controls="stack-items"
+          @click="activeCategories = []"
+        >
+          All <span class="category-count" aria-hidden="true">{{ searchedTags.length }}</span>
+        </button>
+        <button
+          v-for="(category, key) in categories"
+          :key="key"
+          type="button"
+          class="category"
+          :class="{ active: activeCategories.includes(key) }"
+          :aria-pressed="activeCategories.includes(key)"
+          aria-controls="stack-items"
+          @click="toggleCategory(key)"
+        >
+          <i :class="category.icon" aria-hidden="true"></i>
+          {{ category.text }}
+          <span class="category-count" aria-hidden="true">{{ categoryCounts[key] }}</span>
+        </button>
       </div>
     </div>
-    <div class="items">
-      <template v-for="tag in tags">
-        <transition name="fade">
-          <div class="item" :class="tag.width + ' ' + tag.height" :style="'background-color:' + tag.bgColor + '; color:' + tag.color + '; font-size:' + tag.fontSize" v-if="(activeCategories.length === 0 || tag.categories.some(category => activeCategories.includes(category))) && tag.text.toLowerCase().includes(search.toLowerCase())">{{ tag.text }}</div>
-        </transition>
-      </template>
-    </div>
+    <TransitionGroup id="stack-items" name="fade" tag="div" class="items">
+      <div
+        v-for="tag in filteredTags"
+        :key="tag.text"
+        class="item"
+        :class="[tag.width, tag.height]"
+        :style="{ backgroundColor: tag.bgColor, color: tag.color, fontSize: tag.fontSize }"
+      >{{ tag.text }}</div>
+    </TransitionGroup>
+    <p v-if="filteredTags.length === 0" class="empty-state">No tools found. Try another search or filter.</p>
+    <p class="sr-only" role="status">{{ filteredTags.length }} stack items shown.</p>
   </section>
 </template>
+
 <script>
-  export default {
-    data() {
-      return {
-        activeCategories: [],
-        search: '',
-        categories: {
-          'backend': {
-            'text': 'Backend',
-            'icon': 'pi pi-server',
-            'color': '#00c851'
-          },
-          'frontend': {
-            'text': 'Frontend',
-            'icon': 'pi pi-desktop',
-            'color': '#3f51b5'
-          },
-          'tools': {
-            'text': 'Tools',
-            'icon': 'pi pi-wrench',
-            'color': '#ff4081'
-          }
-        },
+export default {
+  data() {
+    return {
+      activeCategories: [],
+      search: '',
+      categories: {
+        backend: { text: 'Backend', icon: 'pi pi-server' },
+        frontend: { text: 'Frontend', icon: 'pi pi-desktop' },
+        tools: { text: 'Tools', icon: 'pi pi-wrench' },
+        ai: { text: 'AI', icon: 'pi pi-bolt' }
+      },
         tags: [
           {
             text: 'Laravel',
-            color: 'white',
+            color: '#17212f',
             bgColor: '#d5b08a',
             width: 'wide',
             height: 'tall',
-            fontSize: '3rem',
+            fontSize: '1.5rem',
             categories: ['backend']
           },
           {
@@ -62,7 +80,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#41b883',
             width: 'wide',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
@@ -71,7 +89,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#34495e',
             width: '',
             height: '',
-            fontSize: '1.7rem',
+            fontSize: '1rem',
             categories: ['frontend']
           },
           {
@@ -80,7 +98,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#777bb4',
             width: '',
             height: 'tall',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -89,7 +107,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#3572a5',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -98,7 +116,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -107,7 +125,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#e34c26',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
@@ -116,7 +134,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -125,7 +143,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -134,7 +152,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#067df7',
             width: 'wide',
             height: 'tall',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
@@ -143,7 +161,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#cd6799',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
@@ -152,16 +170,16 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#cd6799',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'JavaScript',
-            color: 'white',
+            color: '#17212f',
             bgColor: '#f7df1e',
             width: 'wide',
             height: 'tall',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
@@ -170,7 +188,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -179,7 +197,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#e34c26',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
@@ -188,7 +206,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#00758f',
             width: 'wide',
             height: 'tall',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -197,7 +215,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#00758f',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -206,16 +224,16 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#f05032',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'Linux',
-            color: 'white',
+            color: '#17212f',
             bgColor: '#f9a602',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -224,7 +242,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#e96707',
             width: 'wide',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -233,7 +251,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#21759b',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -242,7 +260,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -251,7 +269,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#00848e',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -260,7 +278,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#0769ad',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
@@ -269,7 +287,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
@@ -278,7 +296,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
@@ -287,16 +305,16 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: 'wide',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'React',
-            color: 'white',
+            color: '#17212f',
             bgColor: '#61dafb',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
@@ -305,7 +323,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#339933',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -314,7 +332,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#f05032',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -323,7 +341,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#f05032',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -332,7 +350,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#007acc',
             width: 'wide',
             height: 'tall',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -341,7 +359,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -350,7 +368,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#2496ed',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -359,7 +377,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#24292e',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -368,8 +386,8 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#4285f4',
             width: '',
             height: '',
-            fontSize: '1.4rem',
-            categories: ['tools']
+            fontSize: '0.875rem',
+            categories: ['tools', 'ai']
           },
           {
             text: 'Augment Code',
@@ -377,16 +395,16 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#007acc',
             width: '',
             height: '',
-            fontSize: '1.4rem',
-            categories: ['tools']
+            fontSize: '0.875rem',
+            categories: ['tools', 'ai']
           },
           {
             text: 'AWS',
-            color: 'white',
+            color: '#17212f',
             bgColor: '#ff9900',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -395,7 +413,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -404,7 +422,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -413,7 +431,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -422,7 +440,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#cb3837',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
@@ -431,7 +449,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
@@ -440,7 +458,7 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools', 'backend']
           },
           {
@@ -449,120 +467,249 @@ import 'primevue/resources/themes/lara-dark-indigo/theme.css'
             bgColor: '#000000',
             width: '',
             height: '',
-            fontSize: '1.4rem',
+            fontSize: '0.875rem',
             categories: ['tools']
+          },
+          {
+            text: 'PhpStorm',
+            color: 'white',
+            bgColor: '#7652be',
+            width: '',
+            height: '',
+            fontSize: '0.875rem',
+            categories: ['tools']
+          },
+          {
+            text: 'ChatGPT desktop (Codex)',
+            color: 'white',
+            bgColor: '#285b4c',
+            width: 'wide',
+            height: '',
+            fontSize: '0.875rem',
+            categories: ['tools', 'ai']
+          },
+          {
+            text: 'Claude Code',
+            color: '#241d19',
+            bgColor: '#cc9278',
+            width: 'wide',
+            height: '',
+            fontSize: '0.875rem',
+            categories: ['tools', 'ai']
+          },
+          {
+            text: 'OpenCode',
+            color: 'white',
+            bgColor: '#343b4a',
+            width: '',
+            height: '',
+            fontSize: '0.875rem',
+            categories: ['tools', 'ai']
+          },
+          {
+            text: 'FastAPI',
+            color: 'white',
+            bgColor: '#087e70',
+            width: '',
+            height: '',
+            fontSize: '0.875rem',
+            categories: ['backend']
+          },
+          {
+            text: 'YOLO',
+            color: 'white',
+            bgColor: '#6336a5',
+            width: '',
+            height: '',
+            fontSize: '0.875rem',
+            categories: ['ai']
+          },
+          {
+            text: 'Tesseract',
+            color: 'white',
+            bgColor: '#385d88',
+            width: '',
+            height: '',
+            fontSize: '0.875rem',
+            categories: ['ai']
+          },
+          {
+            text: 'PaddleOCR',
+            color: 'white',
+            bgColor: '#224bb5',
+            width: '',
+            height: '',
+            fontSize: '0.875rem',
+            categories: ['ai']
+          },
+          {
+            text: 'Salesforce',
+            color: 'white',
+            bgColor: '#0875b9',
+            width: '',
+            height: '',
+            fontSize: '0.875rem',
+            categories: ['tools', 'backend']
           }
         ]
-      }
+    };
+  },
+  computed: {
+    searchedTags() {
+      const query = this.search.trim().toLowerCase();
+      return this.tags.filter(tag => tag.text.toLowerCase().includes(query));
+    },
+    categoryCounts() {
+      return Object.fromEntries(Object.keys(this.categories).map(key => [
+        key, this.searchedTags.filter(tag => tag.categories.includes(key)).length
+      ]));
+    },
+    filteredTags() {
+      return this.searchedTags.filter(tag => this.activeCategories.length === 0
+        || tag.categories.some(category => this.activeCategories.includes(category)));
     }
-  };
+  },
+  methods: {
+    toggleCategory(key) {
+      this.activeCategories = this.activeCategories.includes(key)
+        ? this.activeCategories.filter(category => category !== key)
+        : [...this.activeCategories, key];
+    }
+  }
+};
 </script>
 
 <style lang="scss" scoped>
+section {
+  min-height: 44rem;
+  min-height: min(44rem, 100dvh);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
 
-  :root {
-    --text-color: red;
+.primary {
+  margin: 0;
+  font-size: 3rem;
+  text-align: center;
+}
+
+.stack-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.875rem;
+  border: 1px solid #465061;
+  border-radius: 0.625rem;
+  background: transparent;
+  color: #cbd2dd;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+
+  i { font-size: 0.875rem; }
+
+  &:hover { background: #343e4f; border-color: #697487; color: #f5f6f8; }
+
+  &.active { background: #e9edf3; border-color: #e9edf3; color: #242a38; }
+
+  &:focus-visible { outline: 2px solid #c7d2fe; outline-offset: 3px; }
+}
+
+.category-count {
+  font-size: 0.8125rem;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.stack-search {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.875rem;
+  border: 1px solid #465061;
+  border-radius: 0.625rem;
+  color: #a9b4c6;
+  background: #202735;
+
+  &:focus-within { border-color: #c7d2fe; outline: 2px solid #c7d2fe; outline-offset: 3px; }
+
+  i { font-size: 0.875rem; }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.625rem 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #eef0f4;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.4;
+    color-scheme: dark;
+
+    &::placeholder { color: #a9b4c6; opacity: 1; }
   }
-  section {
-    flex-grow: 1;
-    min-height: 100vh;
+}
+
+.items {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
+  grid-auto-rows: 4.6875rem;
+  grid-auto-flow: dense;
+
+  .item {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    
-    margin-top: 2rem;
-    margin-bottom: 2rem;
-  }
-
-  .categories {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-
-    .category {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-
-      padding-right: 1.3rem;
-
-      border-radius: 5rem;
-
-      border: 1px solid transparent;
-
-      cursor: pointer;
-
-      i {
-        border: 1px solid white;
-        height: 100%;
-        aspect-ratio: 1;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-
-        padding: 0.5rem;
-
-        border-radius: 5rem;
-      }
-
-      span {
-        font-weight: bolder;
-      }
-
-      &.active {
-        border-color: white;
-      }
-    }
-  }
-
-  .items {
-    display: grid;
-    grid-gap: 15px;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    grid-auto-rows: 150px;
-    grid-auto-flow: dense;
-
-    .item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      padding: 2rem;
-      box-sizing: border-box;
-      text-align: center;
-    }
-
-    .small {
-      grid-column: span 1;
-    }
-
-    .wide {
-      grid-column: span 2;
-    }
-
-    .tall {
-      grid-row: span 2;
-    }
-  }
-
-  p.primary {
-    font-size: 3rem;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 0.375rem;
+    border-radius: 0.375rem;
+    box-sizing: border-box;
     text-align: center;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
   }
 
-  .fade-enter-active, .fade-leave-active {
-    transition: opacity .5s;
-  }
-  .fade-enter, .fade-leave-to /* .fade-leave-active below version 2.1.8 */ {
-    opacity: 0;
-  }
+  .wide { grid-column: span 2; }
+  .tall { grid-row: span 2; }
+}
 
-  @media screen and (max-width: 1300px){
-    .split {
-      flex-direction: column;
-    }
-  } 
+.empty-state { padding: 2rem 0; color: #cbd2dd; text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fade-leave-active { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-enter-active { transition: opacity 180ms ease, transform 180ms ease; }
+  .fade-enter-from { opacity: 0; transform: translateY(3px); }
+}
+
+@media (max-width: 760px) {
+  .stack-toolbar { gap: 0.75rem; }
+  .category { padding: 0.625rem 0.75rem; }
+}
+@media (max-width: 480px) {
+  .category-count { display: none; }
+}
 </style>
-
-

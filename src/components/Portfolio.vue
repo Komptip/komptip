@@ -1,496 +1,391 @@
 <script setup>
-import Carousel from 'primevue/carousel';
-import Dialog from 'primevue/dialog';
+import { computed, nextTick, ref } from 'vue';
+import { portfolioCategories } from '../data/portfolio';
+import 'primeicons/primeicons.css';
 
-import bbqimage1 from "/src/assets/portfolio/bbq/1.webp";
-import bbqimage2 from "/src/assets/portfolio/bbq/2.webp";
-import bbqimage3 from "/src/assets/portfolio/bbq/3.webp";
+const expandedCategories = ref(['products']);
+const selectedId = ref(portfolioCategories[0].items[0].id);
+const imageIndex = ref(0);
+const preview = ref(null);
+const imageFailed = ref(false);
+const projects = portfolioCategories.flatMap(category => category.items);
+const selectedProject = computed(() => projects.find(project => project.id === selectedId.value));
+const currentImage = computed(() => selectedProject.value.images[imageIndex.value]);
 
-import eggbankimage1 from "/src/assets/portfolio/eggbank/1.webp";
-import eggbankimage2 from "/src/assets/portfolio/eggbank/2.webp";
-import eggbankimage3 from "/src/assets/portfolio/eggbank/3.webp";
-import eggbankimage4 from "/src/assets/portfolio/eggbank/4.webp";
-import eggbankimage5 from "/src/assets/portfolio/eggbank/5.webp";
-import eggbankimage6 from "/src/assets/portfolio/eggbank/6.webp";
-import eggbankimage7 from "/src/assets/portfolio/eggbank/7.webp";
-import eggbankimage8 from "/src/assets/portfolio/eggbank/8.webp";
+function toggleCategory(id) {
+  expandedCategories.value = expandedCategories.value.includes(id)
+    ? expandedCategories.value.filter(category => category !== id)
+    : [...expandedCategories.value, id];
+}
 
-import balletimage1 from "/src/assets/portfolio/ballet/1.webp";
-import balletimage2 from "/src/assets/portfolio/ballet/2.webp";
-import balletimage3 from "/src/assets/portfolio/ballet/3.webp";
-import balletimage4 from "/src/assets/portfolio/ballet/4.webp";
+async function selectProject(id, scrollToPreview = true) {
+  if (selectedId.value === id) return;
+  selectedId.value = id;
+  imageIndex.value = 0;
+  imageFailed.value = false;
+  if (scrollToPreview && window.matchMedia('(max-width: 760px)').matches) {
+    await nextTick();
+    preview.value?.scrollIntoView({
+      block: 'start',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+    });
+  }
+}
 
-import drivingschoolimage1 from "/src/assets/portfolio/18wheels/1.webp";
-import drivingschoolimage2 from "/src/assets/portfolio/18wheels/2.webp";
-import drivingschoolimage3 from "/src/assets/portfolio/18wheels/3.webp";
-import drivingschoolimage4 from "/src/assets/portfolio/18wheels/4.webp";
+async function openCategory(id) {
+  const category = portfolioCategories.find(category => category.id === id);
+  if (!category?.items.length) return;
 
-import butyporuchimage1 from "/src/assets/portfolio/butyporuch/1.webp";
-import butyporuchimage2 from "/src/assets/portfolio/butyporuch/2.webp";
-import butyporuchimage3 from "/src/assets/portfolio/butyporuch/3.webp";
-import butyporuchimage4 from "/src/assets/portfolio/butyporuch/4.webp";
+  if (!expandedCategories.value.includes(id)) {
+    expandedCategories.value.push(id);
+  }
+  await selectProject(category.items[0].id, false);
+  await nextTick();
 
-import hotelsimage1 from "/src/assets/portfolio/hotels/1.webp";
+  const categoryButton = document.getElementById(`category-${id}`);
+  categoryButton?.focus({ preventScroll: true });
+  categoryButton?.scrollIntoView({
+    block: 'start',
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+  });
+}
 
-import pipleuimage1 from "/src/assets/portfolio/pipleu/1.webp";
-import pipleuimage2 from "/src/assets/portfolio/pipleu/2.webp";
-import pipleuimage3 from "/src/assets/portfolio/pipleu/3.webp";
-import pipleuimage4 from "/src/assets/portfolio/pipleu/4.webp";
-import pipleuimage5 from "/src/assets/portfolio/pipleu/5.webp";
+defineExpose({ openCategory });
 
-import zernyatkoimage1 from "/src/assets/portfolio/zernyatko/1.webp";
-import zernyatkoimage2 from "/src/assets/portfolio/zernyatko/2.webp";
-import zernyatkoimage3 from "/src/assets/portfolio/zernyatko/3.webp";
-import zernyatkoimage4 from "/src/assets/portfolio/zernyatko/4.webp";
-
-import checkboximage1 from "/src/assets/portfolio/checkbox/1.webp";
-
-import vchasnoimage1 from "/src/assets/portfolio/vchasno/1.webp";
-
-import esputnikimage1 from "/src/assets/portfolio/esputnik/1.webp";
-
-import payeerimage1 from "/src/assets/portfolio/payeer/1.webp";
-
-import stipeimage1 from "/src/assets/portfolio/stripe/1.webp";
-
-import hundredmsimage1 from "/src/assets/portfolio/100ms/1.webp";
-
-import squareupimage1 from "/src/assets/portfolio/squareup/1.webp";
-
-import otomotoimage1 from "/src/assets/portfolio/otomoto/1.webp";
-
-import n8nimage1 from "/src/assets/portfolio/n8n/1.webp";
-
-import makecomimage1 from "/src/assets/portfolio/makecom/1.webp";
-
-import newlabelimage1 from "/src/assets/portfolio/newlabel/1.webp";
-import newlabelimage2 from "/src/assets/portfolio/newlabel/2.webp";
-
-import aptimage1 from "/src/assets/portfolio/apt/1.webp";
-import aptimage2 from "/src/assets/portfolio/apt/2.webp";
-import aptimage3 from "/src/assets/portfolio/apt/3.webp";
-
-import reposyimage1 from "/src/assets/portfolio/reposy/1.webp";
-import reposyimage2 from "/src/assets/portfolio/reposy/2.webp";
-
-import tiktokimage1 from "/src/assets/portfolio/php-tiktok-sdk/1.webp";
+function changeImage(direction) {
+  const count = selectedProject.value.images.length;
+  imageIndex.value = (imageIndex.value + direction + count) % count;
+  imageFailed.value = false;
+}
 </script>
 
 <template>
-  <section id="portfolio" class="flex">
-    <h2 class="text-center text-6xl">Examples of my work</h2>
-    <template v-for="category in categories">
-      <h3 class="text-4xl">{{ category.name }}</h3>  
-      <div class="category flex gap-2 flex-wrap">
-        <template v-for="item in category.items">
-          <div class="item flex w-12rem h-12rem flex-column-reverse bg-contain bg-no-repeat cursor-pointer item p-1" :style="'background-image:url(' + item.preview + ')'" v-on:click="selected = item">
-            <p class="text-center mb-4 text-lg font-bold">{{ item.name }}</p>
-          </div>
-        </template>
-      </div>
-    </template>
-    <Dialog v-model:visible="selected" modal :header="selected?.name" :style="{ width: '85rem' }" :draggable="false">
-      <template v-for="component in selected.components">
-        <template v-if="component.type === 'text'">
-          <p class="text-lg">{{ component.content }}</p>
-        </template>
-        <template v-else-if="component.type === 'image'">
-          <img :src="component.content" alt="image" class="w-full p-2" />
-        </template>
-      </template>
-    </Dialog>
+  <section id="portfolio" aria-labelledby="portfolio-heading">
+    <h2 id="portfolio-heading">Examples of my work</h2>
 
+    <div class="project-browser">
+      <nav class="project-navigation" aria-label="Project categories">
+        <div v-for="category in portfolioCategories" :key="category.id" class="project-category">
+          <h3>
+            <button
+              :id="`category-${category.id}`"
+              type="button"
+              class="category-toggle"
+              :aria-expanded="expandedCategories.includes(category.id)"
+              :aria-controls="`projects-${category.id}`"
+              @click="toggleCategory(category.id)"
+            >
+              <i class="pi pi-chevron-right" :class="{ expanded: expandedCategories.includes(category.id) }" aria-hidden="true"></i>
+              <span>{{ category.name }}</span>
+              <span class="category-count">({{ category.items.length }})</span>
+            </button>
+          </h3>
+          <div
+            v-show="expandedCategories.includes(category.id)"
+            :id="`projects-${category.id}`"
+            class="project-list"
+            role="region"
+            :aria-labelledby="`category-${category.id}`"
+          >
+            <ul>
+              <li v-for="project in category.items" :key="project.id">
+                <button
+                  :id="`project-${project.id}`"
+                  type="button"
+                  class="project-option"
+                  :class="{ selected: selectedId === project.id }"
+                  :aria-pressed="selectedId === project.id"
+                  aria-controls="project-preview"
+                  @click="selectProject(project.id)"
+                >{{ project.name }}</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <article id="project-preview" ref="preview" class="project-preview" aria-labelledby="project-title">
+        <div class="project-media" :style="{ aspectRatio: currentImage.aspectRatio || '16 / 10' }">
+          <Transition name="project-image" mode="out-in">
+            <img
+              v-if="!imageFailed"
+              :key="currentImage.src"
+              :src="currentImage.src"
+              :alt="currentImage.alt"
+              :style="{ objectPosition: currentImage.position || 'center', objectFit: currentImage.fit || 'cover' }"
+              class="preview-image"
+              width="1200"
+              height="750"
+              loading="lazy"
+              decoding="async"
+              @error="imageFailed = true"
+            />
+            <div v-else class="image-fallback">{{ selectedProject.name }}</div>
+          </Transition>
+          <div v-if="selectedProject.images.length > 1" class="gallery-controls" role="group" aria-label="Project images">
+            <button type="button" aria-label="Previous image" @click="changeImage(-1)"><i class="pi pi-chevron-left" aria-hidden="true"></i></button>
+            <span aria-live="polite">{{ imageIndex + 1 }} / {{ selectedProject.images.length }}</span>
+            <button type="button" aria-label="Next image" @click="changeImage(1)"><i class="pi pi-chevron-right" aria-hidden="true"></i></button>
+          </div>
+        </div>
+
+        <div class="project-copy">
+          <h3 id="project-title">{{ selectedProject.name }}</h3>
+          <p v-for="paragraph in selectedProject.description" :key="paragraph">{{ paragraph }}</p>
+          <template v-if="selectedProject.contribution">
+            <h4>My contribution</h4>
+            <p>{{ selectedProject.contribution }}</p>
+          </template>
+          <a v-if="selectedProject.url" :href="selectedProject.url" class="project-link" target="_blank" rel="noopener noreferrer">
+            {{ selectedProject.linkLabel || 'Visit website' }} <i :class="selectedProject.linkIcon || 'pi pi-arrow-up-right'" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
+    </div>
+    <p class="sr-only" role="status">Selected project: {{ selectedProject.name }}</p>
   </section>
 </template>
-<script>
-  export default {
-    data() {
-      Carousel.methods.onTouchMove = () => { };
-      return {
-        selected: null,
-        categories: [
-          {
-            name: "Some of websites i have built",
-            items: [
-              {
-                name: "Tim's Barbecue",
-                preview: bbqimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Online ordering platform for Tim\'s Barbecue, a Philadelphia-based restaurant chain.'
-                  },
-                  {
-                    type: 'image',
-                    content: bbqimage1
-                  },
-                  {
-                    type: 'text',
-                    content: 'Features include table reservations, food ordering, tipping, and online payment via SquareUp API integration.'
-                  },
-                  {
-                    type: 'image',
-                    content: bbqimage2
-                  },
-                  {
-                    type: 'image',
-                    content: bbqimage3
-                  }
-                ]
-              },
-              {
-                name: "Fort Wayne Ballet School",
-                preview: balletimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Website for ballet school, located in Fort Wayne, Indiana'
-                  },
-                  {
-                    type: 'image',
-                    content: balletimage1
-                  },
-                  {
-                    type: 'image',
-                    content: balletimage2
-                  },
-                  {
-                    type: 'image',
-                    content: balletimage3
-                  },
-                  {
-                    type: 'image',
-                    content: balletimage4
-                  }
-                ]
-              },
-              {
-                name: "Pipl security systems",
-                preview: pipleuimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Pipl.eu: E-commerce platform for security systems in Czech Republic. Features comprehensive functionality including categorization, shopping cart, order history, and payment processing. Contributed to both front-end and back-end development during tenure at OwlWeb.'
-                  },
-                  {
-                    type: 'image',
-                    content: pipleuimage1
-                  },
-                  {
-                    type: 'image',
-                    content: pipleuimage2
-                  },
-                  {
-                    type: 'image',
-                    content: pipleuimage3
-                  },
-                  {
-                    type: 'image',
-                    content: pipleuimage4
-                  },
-                  {
-                    type: 'image',
-                    content: pipleuimage5
-                  }
-                ]
-              },
-              {
-                name: "Zernyatko",
-                preview: zernyatkoimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Zernyatko: E-commerce platform for seeds and fertilizers. Contributed to front-end and back-end development at OwlWeb.'
-                  },
-                  {
-                    type: 'image',
-                    content: zernyatkoimage1
-                  },
-                  {
-                    type: 'image',
-                    content: zernyatkoimage2
-                  },
-                  {
-                    type: 'image',
-                    content: zernyatkoimage3
-                  },
-                  {
-                    type: 'image',
-                    content: zernyatkoimage4
-                  }
-                ]
-              },
-              {
-                name: "New Label",
-                preview: newlabelimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'New Label: Advertising agency website developed using Vite, Vue 3, SCSS, PrimeVue components, and PrimeFlex CSS framework.'
-                  },
-                  {
-                    type: 'image',
-                    content: newlabelimage1
-                  },
-                  {
-                    type: 'image',
-                    content: newlabelimage2
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            name: "Integrations",
-            items: [
-              {
-                name: "Otomoto integration",
-                preview: otomotoimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Integration with Otomoto, Poland\'s largest automotive marketplace. Developed automated vehicle listing synchronization system that manages inventory updates, pricing changes, and vehicle specifications across the platform using Otomoto API.'
-                  },
-                  {
-                    type: 'image',
-                    content: otomotoimage1
-                  }
-                ]
-              },
-              {
-                name: "n8n workflow automation",
-                preview: n8nimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Implementation of n8n workflow automation platform for business process automation. Created custom workflows integrating multiple services, APIs, and databases to streamline operations and reduce manual tasks.'
-                  },
-                  {
-                    type: 'image',
-                    content: n8nimage1
-                  }
-                ]
-              },
-              {
-                name: "Make.com automation",
-                preview: makecomimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Integration and automation solutions using Make.com (formerly Integromat). Designed and implemented complex automation scenarios connecting various applications and services to optimize business workflows.'
-                  },
-                  {
-                    type: 'image',
-                    content: makecomimage1
-                  }
-                ]
-              },
-              {
-                name: "Checkbox integration",
-                preview: checkboximage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Laravel integration of Checkbox for fiscalized invoice issuance, utilizing Checkbox REST API.'
-                  },
-                  {
-                    type: 'image',
-                    content: checkboximage1
-                  }
-                ]
-              },
-              {
-                name: "Vchasno integration",
-                preview: vchasnoimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Integration of Vchasno for electronic document signing, implemented as a Laravel Service using Vchasno REST API.'
-                  },
-                  {
-                    type: 'image',
-                    content: vchasnoimage1
-                  }
-                ]
-              },
-              {
-                name: 'eSputnik integration',
-                preview: esputnikimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'eSputnik integration for SMS/email sending and client management, developed as a Laravel Service using eSputnik REST API.'
-                  },
-                  {
-                    type: 'image',
-                    content: esputnikimage1
-                  }
-                ]
-              },
-              {
-                name: '100ms integration',
-                preview: hundredmsimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Integration of 100ms for video conferencing, developed as a Laravel Service using 100ms REST API.'
-                  },
-                  {
-                    type: 'image',
-                    content: hundredmsimage1
-                  }
-                ]
-              },
-              {
-                name: 'Payeer integration',
-                preview: payeerimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Full integration of Payeer online payment processing service into an e-commerce platform using Payeer REST API.'
-                  },
-                  {
-                    type: 'image',
-                    content: payeerimage1
-                  }
-                ]
-              },
-              {
-                name: 'Stripe integration',
-                preview: stipeimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Integration of Stripe online payment processing service.'
-                  },
-                  {
-                    type: 'image',
-                    content: stipeimage1
-                  }
-                ]
-              },
-              {
-                name: 'SquareUp integration',
-                preview: squareupimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Integration of SquareUp online payment processing service.'
-                  },
-                  {
-                    type: 'image',
-                    content: squareupimage1
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            name: "Pet projects",
-            items: [
-              {
-                name: "PHP TikTok SDK",
-                preview: tiktokimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'A PHP SDK for the TikTok API, providing a simple and easy-to-use interface for accessing TikTok\'s API. Built with Guzzle, it\'s available on GitHub.'
-                  },
-                  {
-                    type: 'image',
-                    content: tiktokimage1
-                  }
-                ]
-              },
-              {
-                name: "Reposy - AI Google Chrome extension",
-                preview: reposyimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'Reposy is a Google Chrome extension for developers that integrates with Google Gemini 1.5 LLM. It allows loading of entire repositories from Github, Gitlab, or Bitbucket for content analysis. Built with Vue 3 and Primevue components, it\'s available on the Chrome Web Store.'
-                  },
-                  {
-                    type: 'image',
-                    content: reposyimage1
-                  },
-                  {
-                    type: 'image',
-                    content: reposyimage2
-                  }
-                ]
-              },
-              {
-                name: "AI powered programming tool",
-                preview: aptimage1,
-                components: [
-                  {
-                    type: 'text',
-                    content: 'An experimental project from spring 2024 aimed at automating software development. Utilizes Gemini 1.5 with a 1 million token context length for comprehensive code analysis. While the AI-generated code quality is currently insufficient for production use, the project demonstrates potential in AI-assisted development.'
-                  },
-                  {
-                    type: 'image',
-                    content: aptimage1
-                  },
-                  {
-                    type: 'image',
-                    content: aptimage2
-                  },
-                  {
-                    type: 'image',
-                    content: aptimage3
-                  }
-                ]
-              }
-            ]
-          }
-        ].reverse()
-      }
-    }
-  };
-</script>
 
 <style lang="scss" scoped>
-  section {
-    flex-grow: 1;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
+#portfolio {
+  font-family: 'Geist', sans-serif;
+  scroll-margin-top: 2rem;
+}
 
-    justify-content: center;
+h2 {
+  margin: 0 0 2.25rem;
+  color: #f5f6f8;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.project-browser {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: clamp(2.5rem, 3.5vw, 3.5rem);
+}
+
+.project-navigation {
+  padding: 0.25rem 0.75rem 0.25rem 0;
+}
+
+.project-category + .project-category { margin-top: 1rem; }
+
+button { font: inherit; }
+
+.category-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+  color: #e4e7ee;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+
+  > span:not(.category-count) { font-weight: 500; }
+
+  > i {
+    flex: 0 0 auto;
+    font-size: 0.75rem;
+    color: #a6b0c0;
+    transition: transform 180ms ease;
+    &.expanded { transform: rotate(90deg); }
   }
 
-  .item {
-    background-color: rgba(0, 0, 0, 0.25);
+  &:hover { color: #fff; }
+}
 
-    p {
-      text-shadow: -1px -3px 20px rgb(0, 0, 0);
-    }
-    
-    &:hover {
-      background-color: rgba(0, 0, 0, 0.5);
-    }
+.category-count { flex-shrink: 0; color: #a1acbd; font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+.project-list {
+  margin: 0.25rem 0 0 1.125rem;
+  padding: 0.125rem 0.5rem 0.125rem 0.125rem;
+
+  ul { margin: 0; padding: 0; list-style: none; }
+  li + li { margin-top: 0.125rem; }
+}
+
+.project-option {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem 0.5rem 1.125rem;
+  border: 0;
+  border-radius: 0 0.375rem 0.375rem 0;
+  background: transparent;
+  color: #b5bfd0;
+  text-align: left;
+  line-height: 1.5;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.625rem;
+    bottom: 0.625rem;
+    width: 2px;
+    border-radius: 2px;
+    background: #495365;
+    transition: background-color 160ms ease;
   }
 
-  @media screen and (max-width: 1300px){
-    .item {
-      width: 100% !important;
-      
-      background-position: center;
-      background-size: cover !important;
-
-      margin-top: 1rem;
-      margin-bottom: 1rem;
-
-      p {
-        background-color: rgba(0, 0, 0, 0.5);
-
-        padding-bottom: 1rem;
-        padding-top: 1rem;
-      }
-    }
+  &:hover { color: #fff; background: rgba(255, 255, 255, 0.035); }
+  &.selected {
+    color: #fff;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.055);
+    &::before { width: 3px; background: #edf2fb; }
   }
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #c7d2fe;
+  outline-offset: 3px;
+}
+
+.project-preview {
+  min-width: 0;
+  min-height: 36rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.project-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: 100%;
+}
+
+.preview-image, .image-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.5rem 0.5rem 0 0;
+  clip-path: polygon(7% 0, 100% 0, 100% 100%, 0 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+}
+
+.image-fallback {
+  display: grid;
+  place-items: center;
+  background: #303e54;
+  padding: 2rem;
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+.gallery-controls {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 3.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  background: rgba(21, 29, 43, 0.9);
+  color: #f5f6f8;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    &:hover { background: #414e63; }
+  }
+
+  span { font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  i { font-size: 0.75rem; }
+}
+
+.project-copy {
+  position: relative;
+  margin-top: -2.5rem;
+  margin-left: -1.5rem;
+
+  h3 {
+    margin: 0 0 0.75rem;
+    color: #f4f6fa;
+    font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 65ch;
+    margin: 0.625rem 0 0;
+    color: #c3cbd8;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h4 { margin-top: 1rem; font-size: 0.9375rem; font-weight: 500; color: #e9edf4; }
+  h4 + p { margin-top: 0.375rem; }
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  color: #edf2fb;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #6f7a8e;
+  text-underline-offset: 0.3em;
+  i { font-size: 0.75rem; transition: transform 160ms ease; }
+  &:hover { color: #fff; text-decoration-color: #fff; }
+}
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-image-enter-active, .project-image-leave-active { transition: opacity 140ms ease; }
+  .project-image-enter-from, .project-image-leave-to { opacity: 0; }
+  .project-link:hover i { transform: translate(2px, -2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-toggle > i, .project-option, .project-option::before { transition: none; }
+}
+
+@media (max-width: 1000px) and (min-width: 761px) {
+  .project-browser { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2.5rem; }
+  .category-toggle { font-size: 1.0625rem; }
+}
+
+@media (max-width: 760px) {
+  h2 { margin-bottom: 1.5rem; }
+  .project-browser { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .project-navigation { padding-right: 0.375rem; }
+  .project-preview { min-height: 0; }
+  .preview-image, .image-fallback { clip-path: none; }
+  .project-copy { margin-top: -1.25rem; margin-left: 0; }
+  .project-copy p { font-size: 1rem; }
+  .gallery-controls { bottom: 1.5rem; right: 0.375rem; }
+}
 </style>
-
-

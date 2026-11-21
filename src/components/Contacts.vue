@@ -17,11 +17,11 @@ import Carousel from 'primevue/carousel';
             <img src="/src/assets/github.svg" alt="">My Github
           </a>
             <div class="tile vertical">
-            <a class="tile white filled" href="tel:+48-501-415-402">
-              Phone
-              <div class="content">
-                +48 501 415 402
-              </div>
+            <a class="tile white filled contact-link" href="tel:+48-501-415-402" aria-label="Phone: +48 501 415 402">
+              <span class="contact-text" aria-hidden="true">
+                <span class="contact-label">Phone</span>
+                <span class="contact-value">+48 501 415 402</span>
+              </span>
             </a>
             <div class="tile" style="flex: 1;">
               <a class="tile white filled" href="https://www.linkedin.com/in/komptip/" target="_blank">
@@ -30,11 +30,11 @@ import Carousel from 'primevue/carousel';
             </div>
           </div>
         </div>
-        <a class="tile black filled" href="mailto:komptip@gmail.com">
-          Email
-          <div class="content">
-            komptip@gmail.com
-          </div>
+        <a class="tile black filled contact-link" href="mailto:komptip@gmail.com" aria-label="Email: komptip@gmail.com">
+          <span class="contact-text" aria-hidden="true">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">komptip@gmail.com</span>
+          </span>
         </a>
       </div>
     </div>
@@ -55,14 +55,9 @@ import Carousel from 'primevue/carousel';
 
 <style lang="scss" scoped>
   section {
-    flex-grow: 1;
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
     gap: 2rem;
-
-
-    justify-content: center;
   }
   p.primary {
     font-size: 3rem;
@@ -84,19 +79,6 @@ import Carousel from 'primevue/carousel';
 
     position: relative;
 
-    .content {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-
-      opacity: 0;
-        transition: 1s; 
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     &.filled {
       justify-content: center;
       align-items: center;
@@ -109,26 +91,71 @@ import Carousel from 'primevue/carousel';
       flex-direction: column;
     }
 
-    &.black, &.black .content {
+    &.black {
       background-color: black;
       color: white;
     }
 
-    &.white, &.white .content {
+    &.white {
       background-color: white;
       color: black;
     }
 
-    &.filled:hover {
+    &.filled:not(.contact-link):hover {
       filter: invert(1);
-
-      .content {
-        opacity: 1;
-
-        transition: 1s;
-      }
     }
 
+  }
+
+  .tile.contact-link {
+    min-width: 0;
+    font-size: clamp(1.375rem, 4.5vw, 3rem);
+    transition: background-color 220ms ease, color 220ms ease;
+
+    &.black:is(:hover, :focus-visible) {
+      background-color: white;
+      color: black;
+    }
+
+    &.white:is(:hover, :focus-visible) {
+      background-color: black;
+      color: white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #818cf8;
+      outline-offset: 4px;
+    }
+
+    &:is(:hover, :focus-visible) {
+      .contact-label { transform: translateY(-110%); }
+      .contact-value { transform: translateY(0); }
+    }
+  }
+
+  .contact-text {
+    display: grid;
+    overflow: hidden;
+    padding-inline: 0.125em;
+    line-height: 1.35;
+    text-align: center;
+    white-space: nowrap;
+
+    > span {
+      grid-area: 1 / 1;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+
+  .contact-value { transform: translateY(110%); }
+
+  @media (hover: none) {
+    .contact-label { transform: translateY(-110%); }
+    .contact-value { transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile.contact-link, .contact-text > span { transition: none; }
   }
 
   @media screen and (max-width: 1300px){
@@ -145,9 +172,6 @@ import Carousel from 'primevue/carousel';
       }
     }
 
-    section {
-      margin-bottom: 5rem;
-    }
   }
 </style>
 
