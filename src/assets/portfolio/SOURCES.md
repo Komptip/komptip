@@ -1,18 +1,12 @@
 # Portfolio sources
 
-Public product descriptions and images reviewed on 2026-11-19. Contribution statements are based on the portfolio owner's account of their work, not inferred from product marketing. ICEF's internal API, RegTech product, and identity verification product are separate; the Due Diligent entry does not claim ownership of the separate identity verification product or disclose internal technologies.
+Public product descriptions and images reviewed on 2026-11-19. Contribution statements are based on the portfolio owner's account of their work, not inferred from product marketing.
 
 ## ICEF Train Your Agents
 - Product: https://www.icef.com/quality-standards/train-your-agents/
 - Image: https://www.icef.com/wp-content/uploads/2026/01/ICEF_SA_Day2_0317-1-1800x1200.jpg.webp
 - Local asset: `icef-training/training.webp`
 - This is public promotional photography from the product page, not a screenshot of the application.
-
-## ICEF Due Diligent
-- Product: https://www.icef.com/quality-standards/icef-due-diligent/
-- Image: https://www.icef.com/wp-content/uploads/2026/05/ICEF-DD-Hero-Image_May-2026-scaled.png
-- Local asset: `icef-due-diligent/product.png`
-- Official promotional illustration, not an independently captured application screenshot.
 
 ## ICEF Academy
 - Product: https://www.icef.com/academy/
@@ -36,7 +30,7 @@ Public product descriptions and images reviewed on 2026-11-19. Contribution stat
 - Owner described their role as maintenance and improvements.
 
 ## Existing projects
-Pipl, pet projects, integrations, and other websites retain their existing repository images and descriptions. Pipl was moved into the products group, with its description split into product context and the owner's contribution. Public images are credited through the corresponding project website links; no ownership of third-party branding or photography is implied.
+Pipl, the original pet projects, integrations, and the remaining websites use existing repository images. Pipl was moved into the products group, with its description split into product context and the owner's contribution. Public images are credited through the corresponding project website links; no ownership of third-party branding or photography is implied.
 
 
 ## FileArm

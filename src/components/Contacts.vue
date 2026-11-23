@@ -1,19 +1,10 @@
-<script setup>
-import DocumentationIcon from './icons/IconDocumentation.vue'
-import ToolingIcon from './icons/IconTooling.vue'
-import EcosystemIcon from './icons/IconEcosystem.vue'
-import CommunityIcon from './icons/IconCommunity.vue'
-import SupportIcon from './icons/IconSupport.vue'
-import Carousel from 'primevue/carousel';
-</script>
-
 <template>
   <section id="contacts">
     <p class="primary">Contacts</p>
     <div class="tiles">
       <div class="tile vertical">
         <div class="tile" style="flex: 7;">
-          <a class="tile black filled" href="https://github.com/Komptip" target="_blank">
+          <a class="tile black filled" href="https://github.com/Komptip" target="_blank" rel="noopener noreferrer">
             <img src="/src/assets/github.svg" alt="">My Github
           </a>
             <div class="tile vertical">
@@ -24,8 +15,8 @@ import Carousel from 'primevue/carousel';
               </span>
             </a>
             <div class="tile" style="flex: 1;">
-              <a class="tile white filled" href="https://www.linkedin.com/in/komptip/" target="_blank">
-                <img src="/src/assets/linkedin.svg" width="50">LinkedIn
+              <a class="tile white filled" href="https://www.linkedin.com/in/komptip/" target="_blank" rel="noopener noreferrer">
+                <img src="/src/assets/linkedin.svg" width="50" alt="">LinkedIn
               </a>
             </div>
           </div>
@@ -40,19 +31,6 @@ import Carousel from 'primevue/carousel';
     </div>
   </section>
 </template>
-<script>
-  export default {
-    data() {
-      return {
-        toggled: {
-          phone: false,
-          email: false
-        }
-      }
-    }
-  };
-</script>
-
 <style lang="scss" scoped>
   section {
     display: flex;
@@ -159,7 +137,7 @@ import Carousel from 'primevue/carousel';
   }
 
   @media screen and (max-width: 1300px){
-    .tiles {    
+    .tiles {
       height: auto;
     }
 
@@ -174,5 +152,3 @@ import Carousel from 'primevue/carousel';
 
   }
 </style>
-
-

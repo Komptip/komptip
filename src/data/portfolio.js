@@ -1,7 +1,6 @@
 import filearmPreview from "../assets/portfolio/filearm/preview.webp";
 import financeCover from "../assets/portfolio/personal-finance-tracker/cover.svg";
 import image0 from "../assets/portfolio/icef-training/training.webp";
-import image1 from "../assets/portfolio/icef-due-diligent/product.png";
 import image2 from "../assets/portfolio/icef-academy/learning.webp";
 import image3 from "../assets/portfolio/icef-academy/courses.webp";
 import image4 from "../assets/portfolio/dilizy/dashboard.webp";
@@ -60,28 +59,12 @@ export const portfolioCategories = [
         ]
       },
       {
-        "id": "icef-due-diligent",
-        "name": "ICEF Due Diligent",
-        "description": [
-          "A RegTech product that helps education institutions review their agency partners. It brings business information, sanctions checks and public reputational signals into clear reports for people to review."
-        ],
-        "contribution": "Contributed features and improvements, helping decide how they should work for the business and making them easier to use.",
-        "url": "https://www.icef.com/quality-standards/icef-due-diligent/",
-        "images": [
-          {
-            "src": image1,
-            "alt": "Official ICEF Due Diligent product illustration",
-            "position": "center 65%"
-          }
-        ]
-      },
-      {
         "id": "icef-academy",
         "name": "ICEF Academy",
         "description": [
           "An online learning and certification platform for international education professionals. Its courses help agents and counsellors build their knowledge of study destinations, student recruitment and professional practice."
         ],
-        "contribution": "Helped maintain and improve the learning tools used by education agents and counsellors as part of ICEF’s development team.",
+        "contribution": "Helped maintain and improve the system as part of ICEF’s development team.",
         "url": "https://www.icef.com/academy/",
         "images": [
           {
@@ -159,7 +142,7 @@ export const portfolioCategories = [
         "description": [
           "A Ukrainian marketplace for children and parents, bringing clothing, toys, home and family products from different brands into one store."
         ],
-        "contribution": "Maintained and improved the existing platform.",
+        "contribution": "Maintained and improved the existing platform during my work at Outsoft.",
         "url": "https://kashtanchik.com.ua/",
         "images": [
           {

@@ -1,8 +1,3 @@
-<script setup>
-import 'primeicons/primeicons.css';
-import 'primevue/resources/themes/lara-dark-indigo/theme.css';
-</script>
-
 <template>
   <section id="stack" aria-labelledby="stack-heading">
     <h2 id="stack-heading" class="primary">My stack</h2>

@@ -1,9 +1,6 @@
 <script setup>
 import Timeline from 'primevue/timeline';
 import Card from 'primevue/card';
-import Button from 'primevue/button';
-import 'primevue/resources/themes/lara-dark-indigo/theme.css'
-import '/node_modules/primeflex/primeflex.css'
 
 import freelancephoto from '/src/assets/freelancehunt-photo.webp';
 import zentixlogo from '/src/assets/zentix-logo.webp';
@@ -33,14 +30,23 @@ import iceflogo from '/src/assets/icef-logo.jpg';
             {{ slotProps.item.date }}
           </template>
           <template #content>
-            <img v-if="slotProps.item.images" v-for="image in slotProps.item.images" :src="image.src" :alt="image.alt"
+            <img v-for="image in slotProps.item.images || []" :key="image.src" :src="image.src" :alt="image.alt"
               class="w-10rem border-circle" />
             <p>
               {{ slotProps.item.text }}
             </p>
             <div class="mt-3" :class="{ 'flex flex-wrap gap-2': slotProps.item.buttons.length > 1 }">
-              <a v-for="button in slotProps.item.buttons" :href="button.link" target="_blank" class="experience-link">
-                <Button :label="button.text" :icon="button.icon || 'pi pi-arrow-up-right'" iconPos="right" :key="button.text" class="experience-button gap-2" :class="button.classes"></Button>
+              <a
+                v-for="button in slotProps.item.buttons"
+                :key="button.link"
+                :href="button.link"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="experience-link experience-button p-button p-component gap-2"
+                :class="button.classes"
+              >
+                <span class="p-button-label">{{ button.text }}</span>
+                <i class="p-button-icon p-button-icon-right" :class="button.icon || 'pi pi-arrow-up-right'" aria-hidden="true"></i>
               </a>
             </div>
           </template>
@@ -153,6 +159,8 @@ import iceflogo from '/src/assets/icef-logo.jpg';
 <style lang="scss" scoped>
 .experience-link {
   display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 
 .experience-button {
@@ -167,7 +175,7 @@ import iceflogo from '/src/assets/icef-logo.jpg';
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .experience-link:hover .experience-button {
+  .experience-link:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
 
@@ -180,7 +188,7 @@ import iceflogo from '/src/assets/icef-logo.jpg';
     }
   }
 
-  .experience-link:active .experience-button {
+  .experience-link:active {
     transform: translateY(0);
     box-shadow: none;
   }
@@ -191,13 +199,13 @@ import iceflogo from '/src/assets/icef-logo.jpg';
   background: #ffeb00;
   border-color: #e6d300;
 
-  &:enabled:hover {
+  &:hover {
     color: #171717;
     background: #fff52e;
     border-color: #ffeb00;
   }
 
-  &:enabled:active {
+  &:active {
     color: #171717;
     background: #e6d300;
     border-color: #ccbc00;
@@ -210,28 +218,10 @@ import iceflogo from '/src/assets/icef-logo.jpg';
   }
 }
 
-:root {
-  --text-color: red;
-}
-
 section {
   display: flex;
   flex-direction: column;
   gap: 2rem;
-}
-
-.split {
-  display: flex;
-  gap: 3rem;
-
-  .p-chart {
-    min-height: 40vh;
-  }
-}
-
-.p-chart {
-  width: 100%;
-  min-height: 30vh;
 }
 
 p.primary {
@@ -239,9 +229,4 @@ p.primary {
   text-align: center;
 }
 
-@media screen and (max-width: 1300px) {
-  .split {
-    flex-direction: column;
-  }
-}
 </style>

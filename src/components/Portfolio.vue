@@ -1,7 +1,6 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue';
 import { portfolioCategories } from '../data/portfolio';
-import 'primeicons/primeicons.css';
 
 const expandedCategories = ref(['products']);
 const selectedId = ref(portfolioCategories[0].items[0].id);

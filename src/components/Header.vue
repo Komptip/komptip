@@ -1,7 +1,3 @@
-<script setup>
-import 'primeicons/primeicons.css'
-</script>
-
 <template>
   <header class="site-header">
     <a class="mobile-home" href="#intro" aria-label="Back to introduction">Andrii B.</a>
