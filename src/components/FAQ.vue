@@ -20,14 +20,6 @@ defineEmits(['open-pet-projects']);
         </AccordionTab>
         <AccordionTab>
             <template #header>
-                <span class="p-accordion-header-text">What is your primary <span class="faq-title-ending">stack? 🪚🛠️</span></span>
-            </template>
-            <p class="m-0">
-              Mainly <span class="font-bold underline">Laravel and its ecosystem</span>, though with AI now widely used in software development, I don’t think switching stacks would be too difficult. (View my <a href="#stack">stack</a>.)
-            </p>
-        </AccordionTab>
-        <AccordionTab>
-            <template #header>
                 <span class="p-accordion-header-text">What role are you looking <span class="faq-title-ending">for? 🫂</span></span>
             </template>
             <p class="m-0">

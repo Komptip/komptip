@@ -15,7 +15,7 @@ import portrait from '../assets/photo.webp'
 
     <div class="hero-content">
       <h1 id="hero-heading">Hey! I'm Andrii Bondarenko</h1>
-      <p>Full-stack web developer with 7+ years of experience.</p>
+      <p>Full-stack engineer with 7+ years of experience.</p>
 
       <nav class="hero-actions" aria-label="Explore my portfolio">
         <a href="#stack">My stack</a>

@@ -233,7 +233,7 @@ export const portfolioCategories = [
         "id": "ai-powered-programming-tool",
         "name": "AI powered programming tool",
         "description": [
-          "An experimental project from spring 2024 aimed at automating software development. Utilizes Gemini 1.5 with a 1 million token context length for comprehensive code analysis. While the AI-generated code quality is currently insufficient for production use, the project demonstrates potential in AI-assisted development."
+          "I built this experimental coding tool in spring 2024, months before Anthropic released the first research preview of Claude Code in February 2025. I used Gemini 1.5’s one-million-token context window to analyze large codebases and explore how much of software development I could automate. At the time, the generated code wasn’t reliable enough for production."
         ],
         "images": [
           {

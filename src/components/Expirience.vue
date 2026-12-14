@@ -86,7 +86,7 @@ import iceflogo from '/src/assets/icef-logo.jpg';
             ]
           },
           {
-            status: 'Back-end Web Developer at OwlWeb',
+            status: 'Back-end Developer at OwlWeb',
             date: 'Apr 2023 - Apr 2024',
             icon: 'pi pi-wrench',
             color: '#e677b9',
@@ -112,14 +112,14 @@ import iceflogo from '/src/assets/icef-logo.jpg';
             ]
           },
           {
-            status: 'Laravel Developer at Dilizy',
+            status: 'Back-end Developer at Dilizy',
             date: 'Jul 2025 - Nov 2025',
             icon: 'pi pi-briefcase',
             color: '#9C27B0',
             images: [
               { src: dilizylogo, alt: 'Dilizy' }
             ],
-            text: 'Maintained and improved interconnected Laravel monoliths within a car-dealership platform for vehicle inventory, listings, customers and documents. Worked with large datasets and registry information, supporting backend processing and regular data exchange between applications.',
+            text: 'Maintained and improved interconnected monoliths within a car-dealership platform for vehicle inventory, listings, customers and documents. Worked with large datasets and registry information, supporting backend processing and regular data exchange between applications.',
             buttons: [
               { text: 'Dilizy website', link: 'https://dilizy.ai/', icon: 'pi pi-arrow-up-right', classes: 'text-sm dilizy-website-button' }
             ]

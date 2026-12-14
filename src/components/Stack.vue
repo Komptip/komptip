@@ -38,8 +38,7 @@
         v-for="tag in filteredTags"
         :key="tag.text"
         class="item"
-        :class="[tag.width, tag.height]"
-        :style="{ backgroundColor: tag.bgColor, color: tag.color, fontSize: tag.fontSize }"
+        :style="{ backgroundColor: tag.bgColor, color: tag.color }"
       >{{ tag.text }}</div>
     </TransitionGroup>
     <p v-if="filteredTags.length === 0" class="empty-state">No tools found. Try another search or filter.</p>
@@ -64,486 +63,402 @@ export default {
             text: 'Laravel',
             color: '#17212f',
             bgColor: '#d5b08a',
-            width: 'wide',
-            height: 'tall',
-            fontSize: '1.5rem',
             categories: ['backend']
           },
           {
             text: 'Vue 3',
             color: 'white',
             bgColor: '#41b883',
-            width: 'wide',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'Vue 2',
             color: 'white',
             bgColor: '#34495e',
-            width: '',
-            height: '',
-            fontSize: '1rem',
             categories: ['frontend']
           },
           {
             text: 'PHP',
             color: 'white',
             bgColor: '#777bb4',
-            width: '',
-            height: 'tall',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'Python',
             color: 'white',
             bgColor: '#3572a5',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'Symfony',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'HTMX',
             color: 'white',
             bgColor: '#e34c26',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'Nuxt',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'Next',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'CSS',
             color: 'white',
             bgColor: '#067df7',
-            width: 'wide',
-            height: 'tall',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'SCSS',
             color: 'white',
             bgColor: '#cd6799',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'SASS',
             color: 'white',
             bgColor: '#cd6799',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'JavaScript',
             color: '#17212f',
             bgColor: '#f7df1e',
-            width: 'wide',
-            height: 'tall',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'Express',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'HTML',
             color: 'white',
             bgColor: '#e34c26',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'SQL',
             color: 'white',
             bgColor: '#00758f',
-            width: 'wide',
-            height: 'tall',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'SQL CTE',
             color: 'white',
             bgColor: '#00758f',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'Git',
             color: 'white',
             bgColor: '#f05032',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'Linux',
             color: '#17212f',
             bgColor: '#f9a602',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'Opencart 2/3/4',
             color: 'white',
             bgColor: '#e96707',
-            width: 'wide',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'Wordpress',
             color: 'white',
             bgColor: '#21759b',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'Netcat CMS',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'Shopify',
             color: 'white',
             bgColor: '#00848e',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'jQuery',
             color: 'white',
             bgColor: '#0769ad',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'GLSL',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'Three.js',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'webGL',
             color: 'white',
             bgColor: '#000000',
-            width: 'wide',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'React',
             color: '#17212f',
             bgColor: '#61dafb',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['frontend']
           },
           {
             text: 'Node.js',
             color: 'white',
             bgColor: '#339933',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'Apache jMeter',
             color: 'white',
             bgColor: '#f05032',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'Postman',
             color: 'white',
             bgColor: '#f05032',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'VSCode',
             color: 'white',
             bgColor: '#007acc',
-            width: 'wide',
-            height: 'tall',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'Obsidian',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'Docker',
             color: 'white',
             bgColor: '#2496ed',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
-            text: 'Github Actions',
+            text: 'CI/CD (GitHub Actions)',
             color: 'white',
             bgColor: '#24292e',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'Github Copilot',
             color: 'white',
             bgColor: '#4285f4',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools', 'ai']
           },
           {
             text: 'Augment Code',
             color: 'white',
             bgColor: '#007acc',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools', 'ai']
           },
           {
             text: 'AWS',
             color: '#17212f',
             bgColor: '#ff9900',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'DBeaver',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'PHPMyAdmin',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'SourceTree',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'NPM',
             color: 'white',
             bgColor: '#cb3837',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'Rust',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'PHPUnit',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools', 'backend']
           },
           {
             text: 'Expose.dev',
             color: 'white',
             bgColor: '#000000',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'PhpStorm',
             color: 'white',
             bgColor: '#7652be',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools']
           },
           {
             text: 'ChatGPT desktop (Codex)',
             color: 'white',
             bgColor: '#285b4c',
-            width: 'wide',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools', 'ai']
           },
           {
             text: 'Claude Code',
             color: '#241d19',
             bgColor: '#cc9278',
-            width: 'wide',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools', 'ai']
           },
           {
             text: 'OpenCode',
             color: 'white',
             bgColor: '#343b4a',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools', 'ai']
           },
           {
             text: 'FastAPI',
             color: 'white',
             bgColor: '#087e70',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['backend']
           },
           {
             text: 'YOLO',
             color: 'white',
             bgColor: '#6336a5',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['ai']
           },
           {
             text: 'Tesseract',
             color: 'white',
             bgColor: '#385d88',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['ai']
           },
           {
             text: 'PaddleOCR',
             color: 'white',
             bgColor: '#224bb5',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['ai']
+          },
+          {
+            text: 'MCP',
+            color: 'white',
+            bgColor: '#343b4a',
+            categories: ['ai', 'backend']
+          },
+          {
+            text: 'RAG',
+            color: 'white',
+            bgColor: '#385d88',
+            categories: ['ai']
+          },
+          {
+            text: 'LangChain',
+            color: 'white',
+            bgColor: '#285b4c',
+            categories: ['ai', 'backend']
+          },
+          {
+            text: 'LangGraph',
+            color: 'white',
+            bgColor: '#285b4c',
+            categories: ['ai', 'backend']
+          },
+          {
+            text: 'Flask',
+            color: 'white',
+            bgColor: '#343b4a',
+            categories: ['backend']
+          },
+          {
+            text: 'PyTorch',
+            color: 'white',
+            bgColor: '#b63d2b',
+            categories: ['ai']
+          },
+          {
+            text: 'NumPy',
+            color: 'white',
+            bgColor: '#4d77cf',
+            categories: ['backend', 'ai']
+          },
+          {
+            text: 'OpenGL',
+            color: 'white',
+            bgColor: '#416d91',
+            categories: ['frontend']
+          },
+          {
+            text: 'PostgreSQL',
+            color: 'white',
+            bgColor: '#336791',
+            categories: ['backend']
+          },
+          {
+            text: 'pgvector',
+            color: 'white',
+            bgColor: '#336791',
+            categories: ['backend', 'ai']
+          },
+          {
+            text: 'Azure',
+            color: 'white',
+            bgColor: '#0078d4',
+            categories: ['tools']
+          },
+          {
+            text: 'GCP',
+            color: 'white',
+            bgColor: '#285db6',
+            categories: ['tools']
+          },
+          {
+            text: 'Kubernetes',
+            color: 'white',
+            bgColor: '#326ce5',
+            categories: ['tools']
           },
           {
             text: 'Salesforce',
             color: 'white',
             bgColor: '#0875b9',
-            width: '',
-            height: '',
-            fontSize: '0.875rem',
             categories: ['tools', 'backend']
           }
         ]
@@ -670,9 +585,8 @@ section {
 .items {
   display: grid;
   gap: 0.5rem;
-  grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr));
-  grid-auto-rows: 4.6875rem;
-  grid-auto-flow: dense;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  grid-auto-rows: 5rem;
 
   .item {
     display: flex;
@@ -683,12 +597,11 @@ section {
     border-radius: 0.375rem;
     box-sizing: border-box;
     text-align: center;
+    font-size: 0.875rem;
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
 
-  .wide { grid-column: span 2; }
-  .tall { grid-row: span 2; }
 }
 
 .empty-state { padding: 2rem 0; color: #cbd2dd; text-align: center; }
