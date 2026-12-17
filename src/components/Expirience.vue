@@ -80,7 +80,7 @@ import iceflogo from '/src/assets/icef-logo.jpg';
             images: [
               { src: zentixlogo, alt: 'Zenetix' }
             ],
-            text: 'Developed Laravel and Vue.js applications as part of a team delivering custom web projects. Maintained existing applications and contributed to backend and frontend implementation across the full development lifecycle.',
+            text: 'Developed applications as part of a team delivering custom web projects. Maintained existing applications and contributed to backend and frontend implementation across the full development lifecycle.',
             buttons: [
               { text: 'Zenetix website', link: 'https://zenetix.com.ua/', classes: 'text-sm text-white bg-indigo-500 border-indigo-800' }
             ]
